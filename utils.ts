@@ -1,0 +1,19 @@
+import { Pinecone } from "@pinecone-database/pinecone";
+import { Document } from "langchain/document";
+import { pipeline} from "@xenova/transformers";
+
+
+export async function updateVectorDB(
+    client : Pinecone,
+    indexname : string,
+    namespace : string,
+    docs : Document[],
+    progressCallback : (filename: string , totalChunks : number, chunksUpserted:number, isComplete: boolean)
+    => void
+) {
+    const modelname = "mixedbread-ai/mxbai-embed-large-v1";
+    const extractor =  await pipeline('feature-extraction',modelname,{
+        quantized:false
+    });
+    console.log(extractor);
+}
